@@ -40,6 +40,11 @@ hl.window_rule({
 	size = "20% 80%",
 })
 
+hl.window_rule({
+	match = { title = "O meet.google.com está compartilhando sua tela" },
+	workspace = "special:hidden silent",
+})
+
 -- VS Code
 hl.window_rule({ match = { float = true }, center = true })
 

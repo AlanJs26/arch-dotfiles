@@ -1,4 +1,4 @@
-description='logins to ghcr.io with personal token'
+description='desativa o trigger GPP0 com um systemd service'
 url=''
 depends=()
 source=()
@@ -6,28 +6,43 @@ source=()
 # asks user for elevated privileges
 # elevated=false
 # make this health script platform specific. Examples: linux, windows, archlinux, ubuntu
-platform='hyprland'
+platform='linux'
 
 # All items of source will be downloaded and extracted (when necessary)
 # all downloaded (or extracted folders) are stored inside ${sourced[@]}
 # This script runs inside a folder over ~/.cache/archdots/pkgname, where all sources are downloaded
 #
-# $PKGPATH has the path to folder containing this file 
+# $PKGPATH has the path to folder containing this file
 
 # You can add the suffix "_powershell" to the functions in order to run them using powershell
 
 # This function is used to configure the health script
 install() {
-    echo "message from install() of ghcr_logion" 
+  sudo tee /etc/systemd/system/disable-gpp0-wakeup.service >/dev/null <<'EOF'
+[Unit]
+Description=Disable GPP0 ACPI wakeup
+After=multi-user.target
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c 'grep -q "^GPP0.*enabled" /proc/acpi/wakeup && echo GPP0 > /proc/acpi/wakeup || true'
+[Install]
+WantedBy=multi-user.target
+EOF
+  sudo systemctl daemon-reload
+  sudo systemctl enable --now disable-gpp0-wakeup.service
 }
 
 # This function is used to unconfigure the health script
 uninstall() {
-    echo "message from uninstall() of ghcr_logion" 
+  sudo systemctl stop disable-gpp0-wakeup.service
+  sudo systemctl disable disable-gpp0-wakeup.service
+  sudo rm /etc/systemd/system/disable-gpp0-wakeup.service
+  sudo systemctl daemon-reload
 }
 
 # This function should end with exit code 0 when the health script is configured
 # and end with exit code 1 when it is unconfigured
 check() {
-    echo "message from check() of ghcr_logion" 
+  [ ! -f /etc/systemd/system/disable-gpp0-wakeup.service ] && exit 1
+  exit 0
 }

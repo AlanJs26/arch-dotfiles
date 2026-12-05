@@ -107,7 +107,7 @@ hl.config({
 		key_press_enables_dpms = true,
 		mouse_move_focuses_monitor = true,
 		disable_hyprland_logo = true,
-		initial_workspace_tracking = 2,
+		-- initial_workspace_tracking = 2,
 	},
 	xwayland = {
 		force_zero_scaling = true,

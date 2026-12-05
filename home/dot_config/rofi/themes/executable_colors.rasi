@@ -1,8 +1,8 @@
 * {
-  al:  #15121700;
-  bg:  #151217df;
-  se:  #cba3eb;
-  fg:  #372c3f;
-  ac:  #cba3eb;
-  tx:  #e8e0e8;
+  al:  #0f141700;
+  bg:  #0f1417df;
+  se:  #76bce7;
+  fg:  #20333e;
+  ac:  #76bce7;
+  tx:  #dfe3e7;
 }

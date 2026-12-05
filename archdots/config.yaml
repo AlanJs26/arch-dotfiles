@@ -7,8 +7,8 @@ apps:
   terminal: kitty
 backup:
   - source: /home/alan/Documents/ObsidianVaults/USP
-    action: copy
     destination: drive-usp:Obsidian/USP
+    action: copy
 import:
   - ./chezmoi.yaml
   - ./hyprland.yaml: hyprland
