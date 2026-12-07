@@ -1,0 +1,14 @@
+{
+  "lockfileVersion": 1,
+  "plugins": {
+    "dankHyprlandWindows": {
+      "repo": "https://github.com/duxlabs-dev/dux-plugins",
+      "path": "DankHyprlandWindows",
+      "commit": "a55bb40da2f70640600a520ea05eac9c3540f1af"
+    },
+    "quickCapture": {
+      "repo": "https://github.com/hthienloc/dms-quick-capture",
+      "commit": "d9a1a2141e2727c33c598bd06fdab5031655e965"
+    }
+  }
+}

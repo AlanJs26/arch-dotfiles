@@ -1,0 +1,214 @@
+{
+  "version": 1,
+  "configurations": [
+    {
+      "id": "profile_1781563308971_sws6ql",
+      "name": "default",
+      "outputs": {
+        "DP-2": {
+          "mode": "2560x1440@179.853",
+          "position": {
+            "x": 1920,
+            "y": 0
+          },
+          "scale": 1.25,
+          "transform": "Normal",
+          "vrr": true,
+          "disabled": false,
+          "hyprland": {
+            "colorManagement": "auto",
+            "sdrSaturation": 0.6,
+            "sdrBrightness": 1,
+            "sdrEotf": "srgb",
+            "bitdepth": 10
+          }
+        },
+        "DP-1": {
+          "mode": "1920x1080@60.000",
+          "position": {
+            "x": 0,
+            "y": 220
+          },
+          "scale": 1,
+          "transform": "Normal",
+          "vrr": false,
+          "disabled": false,
+          "hyprland": {
+            "sdrEotf": "auto",
+            "bitdepth": 10
+          }
+        },
+        "HDMI-A-1": {
+          "mode": "3840x2160@30.000",
+          "position": {
+            "x": 1920,
+            "y": 0
+          },
+          "scale": 1,
+          "transform": "Normal",
+          "vrr": true,
+          "disabled": false,
+          "hyprland": {
+            "disabled": false,
+            "mirror": "DP-2"
+          }
+        }
+      }
+    },
+    {
+      "id": "auto_8e10dbef",
+      "name": "",
+      "outputs": {
+        "DP-1": {
+          "mode": "1920x1080@60.000",
+          "position": {
+            "x": 0,
+            "y": 360
+          },
+          "scale": 1,
+          "transform": "Normal",
+          "vrr": true,
+          "disabled": false,
+          "hyprland": {}
+        },
+        "DP-2": {
+          "mode": "2560x1440@60.000",
+          "position": {
+            "x": 1920,
+            "y": 0
+          },
+          "scale": 1,
+          "transform": "Normal",
+          "vrr": true,
+          "disabled": false,
+          "hyprland": {
+            "colorManagement": "dcip3",
+            "sdrSaturation": 1.2
+          }
+        },
+        "HDMI-A-1": {
+          "mode": "1280x720@60.000",
+          "position": {
+            "x": 4480,
+            "y": 0
+          },
+          "scale": 1,
+          "transform": "Normal",
+          "vrr": true,
+          "disabled": false,
+          "hyprland": {}
+        }
+      }
+    },
+    {
+      "id": "profile_1788988485849_4p0i4n2",
+      "name": "single monitor",
+      "outputs": {
+        "HDMI-A-1": {
+          "mode": "3840x2160@30.000",
+          "position": {
+            "x": 3968,
+            "y": 0
+          },
+          "scale": 1,
+          "transform": "Normal",
+          "vrr": false,
+          "disabled": false,
+          "hyprland": {
+            "disabled": false
+          }
+        },
+        "DP-2": {
+          "mode": "2560x1440@179.853",
+          "position": {
+            "x": 1920,
+            "y": 0
+          },
+          "scale": 1.25,
+          "transform": "Normal",
+          "vrr": true,
+          "disabled": false,
+          "hyprland": {
+            "colorManagement": "auto",
+            "sdrSaturation": 0.6,
+            "sdrBrightness": 1,
+            "sdrEotf": "srgb",
+            "bitdepth": 10
+          }
+        },
+        "DP-1": {
+          "mode": "1920x1080@60.000",
+          "position": {
+            "x": 0,
+            "y": 220
+          },
+          "scale": 1,
+          "transform": "Normal",
+          "vrr": true,
+          "disabled": true,
+          "hyprland": {
+            "sdrEotf": "auto",
+            "bitdepth": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "profile_1790008928458_yh8xvuk",
+      "name": "sala",
+      "outputs": {
+        "HDMI-A-1": {
+          "mode": "1920x1080@60.000",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "scale": 1,
+          "transform": "Normal",
+          "vrr": false,
+          "disabled": false,
+          "hyprland": {}
+        }
+      }
+    },
+    {
+      "id": "profile_1795573539947_rltdo2y",
+      "name": "no-scaling",
+      "outputs": {
+        "DP-1": {
+          "mode": "1920x1080@60.000",
+          "position": {
+            "x": 0,
+            "y": 220
+          },
+          "scale": 1,
+          "transform": "Normal",
+          "vrr": true,
+          "disabled": true,
+          "hyprland": {
+            "sdrEotf": "auto",
+            "bitdepth": 10
+          }
+        },
+        "DP-2": {
+          "mode": "2560x1440@179.853",
+          "position": {
+            "x": 1920,
+            "y": 0
+          },
+          "scale": 1,
+          "transform": "Normal",
+          "vrr": false,
+          "disabled": false,
+          "hyprland": {
+            "colorManagement": "wide",
+            "sdrSaturation": 0.6,
+            "sdrBrightness": 1,
+            "sdrEotf": "srgb",
+            "bitdepth": 10
+          }
+        }
+      }
+    }
+  ]
+}

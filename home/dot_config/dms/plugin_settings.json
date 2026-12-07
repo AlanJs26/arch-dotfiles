@@ -1,0 +1,13 @@
+{
+  "niriWindows": {
+    "enabled": true,
+    "noTrigger": false,
+    "trigger": "ç"
+  },
+  "quickCapture": {
+    "enabled": true
+  },
+  "dankHyprlandWindows": {
+    "enabled": true
+  }
+}

@@ -6,9 +6,9 @@ apps:
   sound_manager: pavucontrol
   terminal: kitty
 backup:
-  - source: /home/alan/Documents/ObsidianVaults/USP
+  - action: copy
+    source: /home/alan/Documents/ObsidianVaults/USP
     destination: drive-usp:Obsidian/USP
-    action: copy
 import:
   - ./chezmoi.yaml
   - ./hyprland.yaml: hyprland

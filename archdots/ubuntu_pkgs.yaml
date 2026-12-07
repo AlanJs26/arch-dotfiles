@@ -2,7 +2,6 @@ ignored_pkgs:
   apt:
     - carapace-bin
     - dgop
-    - dms
     - efibootmgr
     - grub-efi-amd64
     - grub-efi-amd64-signed
@@ -11,31 +10,52 @@ ignored_pkgs:
     - ibus-table-cangjie3
     - ibus-table-cangjie5
     - init
+    - libatk-adaptor
     - libchewing3
     - libchewing3-data
+    - libcoarrays-openmpi-dev
+    - libgtk-3-bin
+    - libgtk-4-bin
     - libm17n-0
     - libmarisa1
+    - libnotify-bin
+    - libnss-mdns
     - libopencc-data
     - libopencc1.1
     - libotf1
+    - libpam-fprintd
+    - libpam-gnome-keyring
     - libpinyin-data
     - libpinyin15
+    - libzip-dev
     - linux-generic-hwe-24.04
     - m17n-db
     - shim-signed
+    - snapd
     - ubuntu-desktop-minimal
+    - ubuntu-insights
     - ubuntu-minimal
+    - ubuntu-report
     - ubuntu-restricted-addons
+    - ubuntu-settings
     - ubuntu-standard
     - ubuntu-wallpapers
+    - update-manager
     - wbritish
+    - whoopsie
     - wpasupplicant
+    - xserver-xorg
+    - xserver-xorg-input-all
+    - xserver-xorg-input-wacom
+    - xserver-xorg-legacy
+    - xserver-xorg-video-all
+    - xserver-xorg-video-intel
+    - xserver-xorg-video-qxl
   uv:
     - archdots@3.14.4
 pkgs:
   # Pacotes do apt
   apt:
-    - dms
     - 7zip
     - alsa-base
     - alsa-utils
@@ -61,12 +81,16 @@ pkgs:
     - dash
     - diffutils
     - direnv
+    - dms
     - dms-greeter
     - docker-buildx
     - docker-compose-v2
     - docker.io
+    - dux-gop
+    - dux-search
     - fcitx5
     - fcitx5-config-qt
+    - fcitx5-frontend-all
     - fcitx5-frontend-gtk2
     - fcitx5-frontend-gtk3
     - fcitx5-frontend-qt5
@@ -102,6 +126,7 @@ pkgs:
     - gzip
     - httpie
     - hyprland
+    - hyprland-guiutils
     - hyprland-plugin-deps
     - ibus
     - ibus-gtk
@@ -121,42 +146,62 @@ pkgs:
     - lazygit
     - libcups2-dev
     - libfuse2t64
+    - libfuse3-dev
     - libglib2.0-dev
     - libpolkit-agent-1-dev
+    - libssl-dev
     - libxml2-dev
     - linux-headers-generic
+    - linux-headers-liquorix-amd64
+    - linux-image-liquorix-amd64
     - man-db
     - manpages
     - matugen
     - mesa-vulkan-drivers
+    - mold
+    - mozc-utils-gui
     - mpv
     - mupdf
     - mupdf-tools
     - nano
+    - nautilus-sendto
     - ncdu
     - ncurses-base
     - ncurses-bin
     - neovim
     - net-tools
+    - network-manager-config-connectivity-ubuntu
     - network-manager-gnome
+    - network-manager-openvpn-gnome
+    - network-manager-pptp-gnome
     - ninja-build
     - nmap
     - npm
     - ntfs-3g
     - nvtop
+    - obs-plugins
+    - obs-studio
+    - openprinting-ppds
     - pamixer
+    - pandoc
     - pavucontrol
     - pdfarranger
     - pipewire-pulse
     - pkg-config
     - playerctl
+    - plymouth-theme-spinner
+    - plymouth-theme-ubuntu-text
+    - pv
     - python3-dotenv
     - python3-pip
     - python3-setproctitle
     - python3-virtualenv
     - python3.14-venv
+    - qalc
+    - qalculate-gtk
     - qbittorrent
     - quickshell
+    - rfkill
     - ripgrep
     - rofi
     - rsync
@@ -168,20 +213,34 @@ pkgs:
     - socat
     - software-properties-common
     - ssh
+    - system-config-printer
+    - tailscale-archive-keyring
     - texlive-latex-base
     - texlive-latex-extra
     - texlive-latex-recommended
     - texlive-xetex
     - tmux
+    - tree
     - usbutils
     - util-linux-extra
     - uwsm
     - vim
     - vivaldi-stable
+    - vlc
+    - vlc-plugin-notify
+    - vlc-plugin-skins2
+    - webos-dev-manager
+    - wf-recorder
     - wget
     - wireplumber
     - wl-clipboard
+    - xcursor-themes
+    - xdg-desktop-portal-hyprland
     - xserver-xorg-video-amdgpu
+    - yaru-theme-gtk
+    - yaru-theme-icon
+    - yaru-theme-sound
+    - zip
     - zoxide
     - zsh
   custom:
@@ -210,6 +269,7 @@ pkgs:
     - bw
     - rofi-file-browser-extended
   uv:
+    - rerun-sdk@3.11.15
     - thefuck@3.11
     - yazi-bin@3.11.15
   npm: []
