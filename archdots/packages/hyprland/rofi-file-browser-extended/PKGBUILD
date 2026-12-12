@@ -1,6 +1,9 @@
 description='Use rofi to quickly open files'
 url='https://github.com/marvinkreis/rofi-file-browser-extended'
-depends=('apt:rofi' 'apt:rofi-dev')
+depends=()
+archlinux_depends=('pacman:rofi-lbonn-wayland' 'pacman:glib2' 'pacman:cairo')
+ubuntu_depends=('apt:rofi' 'apt:rofi-dev')
+debian_depends=('apt:rofi' 'apt:rofi-dev')
 source=(
   'https://github.com/marvinkreis/rofi-file-browser-extended'
   'https://github.com/marvinkreis/rofi-file-browser-extended/pull/49.patch'

@@ -1,12 +1,16 @@
-description='ensures that rust has a default version'
+description='enable hypad systemd service'
 url=''
-ubuntu_depends=('apt:rustup')
+depends=('custom:hypad')
+# Packages that trigger this health script when installed/managed (e.g. ('apt:curl' 'custom:foo'))
+# inverse_depends=()
+# Dependencies that must already be installed before this health script can be installed
+# installed_dependencies=()
 source=()
 # source_on_check=false
 # asks user for elevated privileges
 # elevated=false
 # make this health script platform specific. Examples: linux, windows, archlinux, ubuntu
-platform='ubuntu'
+platform='hyprland'
 
 # All items of source will be downloaded and extracted (when necessary)
 # all downloaded (or extracted folders) are stored inside ${sourced[@]}
@@ -15,21 +19,30 @@ platform='ubuntu'
 # $PKGPATH has the path to folder containing this file
 
 # You can add the suffix "_powershell" to the functions in order to run them using powershell
+# Custom helper variables and functions must start with '_' (e.g. _version='1.0', _helper() { ... })
+# to avoid warnings about unknown PKGBUILD symbols.
 
 # This function is used to configure the health script
 install() {
-  rustup default stable
+  systemctl --user enable --now hypad.service
 }
 
 # This function is used to unconfigure the health script
 uninstall() {
-  echo "You can set a alternative version with 'rustup default [version]'"
+  if (systemctl is-active --user hypad | grep -q "^active"); then
+    systemctl stop --user hypad.service
+  fi
+
+  if (systemctl is-enabled --user hypad | grep -q "^enabled"); then
+    systemctl disable --user hypad.service
+  fi
 }
 
 # This function should end with exit code 0 when the health script is configured
 # and end with exit code 1 when it is unconfigured
 check() {
-  if ! (rustup default | grep -q default); then
-    exit 1
+  if (systemctl is-enabled --user hypad | grep -q "^enabled"); then
+    exit 0
   fi
+  exit 1
 }

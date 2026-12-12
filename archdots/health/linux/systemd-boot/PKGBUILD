@@ -1,0 +1,185 @@
+description='installs systemd-boot'
+url=''
+depends=('apt:systemd-boot' 'apt:systemd-boot-efi' 'apt:systemd-boot-tools')
+# Packages that trigger this health script when installed/managed (e.g. ('apt:curl' 'custom:foo'))
+# inverse_depends=()
+# Dependencies that must already be installed before this health script can be installed
+installed_dependencies=('apt:grub-efi-amd64' 'apt:grub-efi-amd64-signed' 'apt:grub-common' 'apt:shim-signed')
+source=()
+# source_on_check=false
+# asks user for elevated privileges
+elevated=true
+# make this health script platform specific. Examples: linux, windows, archlinux, ubuntu
+platform='linux'
+
+# All items of source will be downloaded and extracted (when necessary)
+# all downloaded (or extracted folders) are stored inside ${sourced[@]}
+# This script runs inside a folder over ~/.cache/archdots/pkgname, where all sources are downloaded
+#
+# $PKGPATH has the path to folder containing this file
+
+# You can add the suffix "_powershell" to the functions in order to run them using powershell
+# Custom helper variables and functions must start with '_' (e.g. _version='1.0', _helper() { ... })
+# to avoid warnings about unknown PKGBUILD symbols.
+
+# This function is used to configure the health script
+install() {
+  set -euo pipefail
+
+  if [ "$EUID" -ne 0 ]; then
+    echo "Erro: Execute este script como root (sudo)." >&2
+    exit 1
+  fi
+
+  if [ ! -d /sys/firmware/efi ]; then
+    echo "Erro: O sistema não iniciou em modo UEFI. Abortando." >&2
+    exit 1
+  fi
+
+  # Detecta o ponto de montagem da ESP
+  ESP_PATH=$(bootctl --print-esp-path 2>/dev/null || true)
+  if [ -z "$ESP_PATH" ]; then
+    if mountpoint -q /efi; then
+      ESP_PATH="/efi"
+    elif mountpoint -q /boot/efi; then
+      ESP_PATH="/boot/efi"
+    else
+      echo "Erro: Partição EFI não encontrada em /efi ou /boot/efi." >&2
+      exit 1
+    fi
+  fi
+
+  # Verifica espaço livre mínimo na ESP (recomendado >= 250 MB para kernel + initrd)
+  AVAIL_KB=$(df -k "$ESP_PATH" | awk 'NR==2 {print $4}')
+  if [ "$AVAIL_KB" -lt 256000 ]; then
+    echo "Aviso: Espaço livre na ESP ($((AVAIL_KB / 1024)) MB) é baixo. A instalação pode falhar ao copiar o initrd." >&2
+  fi
+
+  echo "==> Instalando systemd-boot em $ESP_PATH..."
+  bootctl --esp-path="$ESP_PATH" install
+
+  # Garante que loader.conf exista com timeout padrão
+  LOADER_CONF="$ESP_PATH/loader/loader.conf"
+  if [ ! -f "$LOADER_CONF" ]; then
+    cat <<EOF >"$LOADER_CONF"
+timeout 0
+console-mode max
+editor no
+EOF
+  fi
+
+  echo "==> Gerando entradas de boot para os kernels instalados..."
+  CURRENT_KERNEL=$(uname -r)
+  dpkg-reconfigure "linux-image-$CURRENT_KERNEL"
+
+  # Validação de segurança antes de remover o GRUB
+  if ! bootctl --esp-path="$ESP_PATH" list 2>/dev/null | grep -qi "Ubuntu"; then
+    echo "Erro: Nenhuma entrada do Ubuntu foi detectada no systemd-boot. O GRUB será mantido por segurança." >&2
+    exit 1
+  fi
+
+  echo "==> Removendo o GRUB..."
+  DEBIAN_FRONTEND=noninteractive apt-get purge -y \
+    grub-efi-amd64 \
+    grub-efi-amd64-bin \
+    grub-efi-amd64-signed \
+    grub-common \
+    grub2-common \
+    shim-signed || true
+  apt-get autoremove -y
+
+  rm -rf "$ESP_PATH/EFI/ubuntu" "$ESP_PATH/EFI/BOOT/grubx64.efi" "$ESP_PATH/EFI/BOOT/mmx64.efi"
+
+  echo "Concluído! Reinicie o sistema para iniciar pelo systemd-boot."
+
+}
+
+# This function is used to unconfigure the health script
+uninstall() {
+  set -euo pipefail
+
+  if [ "$EUID" -ne 0 ]; then
+    echo "Erro: Execute este script como root (sudo)." >&2
+    exit 1
+  fi
+
+  if [ ! -d /sys/firmware/efi ]; then
+    echo "Erro: O sistema não iniciou em modo UEFI. Abortando." >&2
+    exit 1
+  fi
+
+  ESP_PATH=$(bootctl --print-esp-path 2>/dev/null || true)
+  if [ -z "$ESP_PATH" ]; then
+    if mountpoint -q /efi; then
+      ESP_PATH="/efi"
+    elif mountpoint -q /boot/efi; then
+      ESP_PATH="/boot/efi"
+    else
+      echo "Erro: Partição EFI não encontrada." >&2
+      exit 1
+    fi
+  fi
+
+  echo "==> Reinstalando pacotes do GRUB..."
+  apt-get update
+  DEBIAN_FRONTEND=noninteractive apt-get install -y \
+    grub-efi-amd64 \
+    grub-efi-amd64-signed \
+    grub-common \
+    shim-signed
+
+  echo "==> Gravando GRUB na partição EFI ($ESP_PATH) e gerando configuração..."
+  grub-install --target=x86_64-efi --efi-directory="$ESP_PATH" --bootloader-id=ubuntu --recheck
+  update-grub
+
+  # Valida se o binário EFI do Ubuntu foi recriado antes de apagar o systemd-boot
+  if [ ! -f "$ESP_PATH/EFI/ubuntu/grubx64.efi" ] && [ ! -f "$ESP_PATH/EFI/ubuntu/shimx64.efi" ]; then
+    echo "Erro: Falha ao instalar os binários EFI do GRUB. O systemd-boot não foi removido." >&2
+    exit 1
+  fi
+
+  echo "==> Removendo systemd-boot da partição EFI e NVRAM..."
+  bootctl --esp-path="$ESP_PATH" remove || true
+
+  echo "==> Removendo pacotes do systemd-boot..."
+  DEBIAN_FRONTEND=noninteractive apt-get purge -y systemd-boot systemd-boot-efi systemd-boot-tools || true
+  apt-get autoremove -y
+
+  # Limpa resíduos de kernels copiados pelo systemd-boot dentro da ESP
+  MACHINE_ID=$(cat /etc/machine-id)
+  rm -rf "$ESP_PATH/$MACHINE_ID" "$ESP_PATH/loader" "$ESP_PATH/EFI/systemd"
+
+  echo "Concluído! O GRUB foi restaurado. Reinicie o sistema para validar."
+}
+
+# This function should end with exit code 0 when the health script is configured
+# and end with exit code 1 when it is unconfigured
+check() {
+  set -euo pipefail
+
+  # Verifica se o sistema está em UEFI
+  if [ ! -d /sys/firmware/efi ]; then
+    exit 1
+  fi
+
+  # 1. Verifica se o boot atual foi realizado pelo systemd-boot (variável EFI LoaderInfo)
+  LOADER_INFO_FILE=$(find /sys/firmware/efi/efivars -maxdepth 1 -name 'LoaderInfo-*' 2>/dev/null | head -n 1 || true)
+  BOOTED_WITH_SDBOOT=false
+
+  if [ -n "$LOADER_INFO_FILE" ] && tr -d '\0' <"$LOADER_INFO_FILE" | grep -qi "systemd-boot"; then
+    BOOTED_WITH_SDBOOT=true
+  fi
+
+  # 2. Verifica se o systemd-boot está instalado e ativo na ESP
+  INSTALLED_SDBOOT=false
+  if command -v bootctl >/dev/null 2>&1 && bootctl is-installed --quiet 2>/dev/null; then
+    INSTALLED_SDBOOT=true
+  fi
+
+  if [ "$BOOTED_WITH_SDBOOT" = true ] && [ "$INSTALLED_SDBOOT" = true ]; then
+    exit 0
+  else
+    exit 1
+  fi
+
+}

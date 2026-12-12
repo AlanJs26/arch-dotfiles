@@ -1,7 +1,6 @@
 description='yet another hyprland scratchpad implementation (but in rust)'
 url='https://github.com/AlanJs26/hypad'
-archlinux_depends=('pacman:rustup')
-ubuntu_depends=('apt:rustup')
+depends=('custom:rustup')
 source=('https://github.com/AlanJs26/hypad')
 # source_on_check=false
 # make this package platform specific. Supported platforms: linux, windows

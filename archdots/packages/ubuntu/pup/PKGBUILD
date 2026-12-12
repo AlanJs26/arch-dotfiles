@@ -1,6 +1,6 @@
 description='Parsing HTML at the command line'
 url='https://github.com/ericchiang/pup'
-depends=()
+depends=('custom:eget')
 source=()
 # source_on_check=false
 # asks user for elevated privileges

@@ -1,0 +1,226 @@
+description='Tiling Wayland compositor (compiled from source for Ubuntu 26.04)'
+url='https://hypr.land'
+depends=(
+    'apt:cmake'
+    'apt:g++-16'
+    'apt:gcc-16'
+    'apt:git'
+    'apt:glslang-dev'
+    'apt:glslang-tools'
+    'apt:libabsl-dev'
+    'apt:libcairo2-dev'
+    'apt:libcanberra-dev'
+    'apt:libdisplay-info-dev'
+    'apt:libdrm-dev'
+    'apt:libeis-dev'
+    'apt:libexpat1-dev'
+    'apt:libffi-dev'
+    'apt:libgbm-dev'
+    'apt:libgif-dev'
+    'apt:libglaze-dev'
+    'apt:libgles-dev'
+    'apt:libgles2-mesa-dev'
+    'apt:libheif-dev'
+    'apt:libiniparser-dev'
+    'apt:libinput-dev'
+    'apt:libjpeg-dev'
+    'apt:libjxl-dev'
+    'apt:liblua5.5-dev'
+    'apt:libmagic-dev'
+    'apt:libmuparser-dev'
+    'apt:libpipewire-0.3-dev'
+    'apt:libpixman-1-dev'
+    'apt:libpolkit-agent-1-dev'
+    'apt:libpolkit-qt6-1-dev'
+    'apt:libpugixml-dev'
+    'apt:libqalculate-dev'
+    'apt:librsvg2-dev'
+    'apt:libsdbus-c++-dev'
+    'apt:libseat-dev'
+    'apt:libspa-0.2-dev'
+    'apt:libsystemd-dev'
+    'apt:libtomlplusplus-dev'
+    'apt:libudis86-dev'
+    'apt:libwayland-dev'
+    'apt:libwebp-dev'
+    'apt:libxcb-composite0-dev'
+    'apt:libxcb-errors-dev'
+    'apt:libxcb-icccm4-dev'
+    'apt:libxcb-res0-dev'
+    'apt:libxcb-xfixes0-dev'
+    'apt:libxcursor-dev'
+    'apt:libxkbcommon-dev'
+    'apt:libxml2-dev'
+    'apt:libzip-dev'
+    'apt:meson'
+    'apt:ninja-build'
+    'apt:pkg-config'
+    'apt:qml6-module-qtquick-controls'
+    'apt:qml6-module-qtquick-layouts'
+    'apt:qt6-base-dev'
+    'apt:qt6-declarative-dev'
+    'apt:wayland-protocols'
+)
+source=()
+platform='ubuntu'
+
+_BUILD_DIR="$HOME/.local/share/hyprland-src"
+
+_install_hyprwm_package() {
+    local pkg="$1"
+    local ref="$2"
+    local cc_bin="${3:-cc}"
+    local cxx_bin="${4:-c++}"
+    local threads=$(( ( $(nproc) + 1 ) / 2 ))
+
+    mkdir -p "$_BUILD_DIR"
+    if [ ! -d "$_BUILD_DIR/$pkg/.git" ]; then
+        git clone --recursive "https://github.com/hyprwm/$pkg.git" "$_BUILD_DIR/$pkg"
+    fi
+
+    cd "$_BUILD_DIR/$pkg"
+    git fetch --all --tags --prune --recurse-submodules
+
+    local target="$ref"
+    if [ "$ref" = "@stable" ]; then
+        target=$(git tag --sort=-v:refname | head -n 1)
+        if [ -z "$target" ]; then
+            echo "error: hyprwm/$pkg has no tags" >&2
+            return 1
+        fi
+    fi
+
+    local old_ref
+    old_ref=$(git rev-parse HEAD)
+    git checkout "$target"
+    if git show-ref --verify --quiet "refs/remotes/origin/$target"; then
+        git reset --hard "origin/$target"
+    fi
+    git submodule sync --recursive
+    git submodule update --init --force --recursive
+
+    local new_ref
+    new_ref=$(git rev-parse HEAD)
+    if [ "$old_ref" != "$new_ref" ]; then
+        git clean -ffdx
+    else
+        git clean -ffdx -e build/
+    fi
+    git reset --hard HEAD
+    git submodule foreach --recursive git reset --hard
+    git submodule foreach --recursive git clean -ffdx
+
+    cmake -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_C_COMPILER="$cc_bin" -DCMAKE_CXX_COMPILER="$cxx_bin" --fresh -B build
+    cmake --build build -j "$threads"
+    sudo cmake --install build
+}
+
+_install_re2() {
+    local threads=$(( ( $(nproc) + 1 ) / 2 ))
+    mkdir -p "$_BUILD_DIR/re2"
+    cd "$_BUILD_DIR/re2"
+    if [ ! -d .git ]; then
+        git clone https://github.com/google/re2.git .
+    fi
+    git fetch --tags
+    git checkout "$(git tag | sort -n | tail -1)"
+    cmake -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_CXX_STANDARD=20 -DBUILD_SHARED_LIBS=ON -B build
+    cmake --build build -j "$threads"
+    sudo cmake --install build
+}
+
+_install_wayland_core() {
+    mkdir -p "$_BUILD_DIR/wayland"
+    cd "$_BUILD_DIR/wayland"
+    if [ ! -d .git ]; then
+        git clone https://gitlab.freedesktop.org/wayland/wayland.git .
+    fi
+    git fetch --tags
+    git checkout "$(git tag | sort -V | tail -1)"
+    rm -rf build
+    meson setup build --prefix=/usr/local -Dtests=false -Ddocumentation=false
+    ninja -C build
+    sudo ninja -C build install
+
+    mkdir -p "$_BUILD_DIR/wayland-protocols"
+    cd "$_BUILD_DIR/wayland-protocols"
+    if [ ! -d .git ]; then
+        git clone https://gitlab.freedesktop.org/wayland/wayland-protocols.git .
+    fi
+    git fetch --tags
+    git checkout "$(git tag | sort -V | tail -1)"
+    rm -rf build
+    meson setup build --prefix=/usr/local -Dtests=false
+    ninja -C build
+    sudo ninja -C build install
+}
+
+_build_all() {
+    set -e
+    _install_hyprwm_package hyprwayland-scanner "@stable"
+    _install_hyprwm_package hyprutils "@stable"
+    _install_hyprwm_package hyprland-protocols "main"
+    _install_hyprwm_package hyprlang "@stable"
+    _install_hyprwm_package hyprcursor "@stable"
+    _install_hyprwm_package hyprgraphics "@stable"
+    _install_hyprwm_package aquamarine "@stable"
+    _install_hyprwm_package hyprwire "@stable"
+    _install_hyprwm_package hyprtoolkit "@stable"
+    _install_hyprwm_package hyprland-guiutils "@stable"
+    _install_hyprwm_package hyprpolkitagent "@stable"
+    _install_hyprwm_package xdg-desktop-portal-hyprland "@stable"
+    _install_re2
+    _install_wayland_core
+    _install_hyprwm_package Hyprland "@stable" "gcc-16" "g++-16"
+    _install_hyprwm_package hyprlauncher "@stable"
+    _install_hyprwm_package hyprshutdown "@stable"
+}
+
+install() {
+    _build_all
+}
+
+update() {
+    _build_all
+}
+
+check_updates() {
+    if [ ! -d "$_BUILD_DIR/Hyprland/.git" ]; then
+        return 0
+    fi
+    cd "$_BUILD_DIR/Hyprland"
+    git fetch --tags --quiet
+    local current_ref latest_tag latest_ref
+    current_ref=$(git rev-parse HEAD)
+    latest_tag=$(git tag --sort=-v:refname | head -n 1)
+    [ -z "$latest_tag" ] && return 1
+    latest_ref=$(git rev-parse "$latest_tag")
+    [ "$current_ref" != "$latest_ref" ]
+}
+
+uninstall() {
+    local cmake_pkgs=(
+        hyprshutdown hyprlauncher Hyprland re2
+        xdg-desktop-portal-hyprland hyprpolkitagent hyprland-guiutils
+        hyprtoolkit hyprwire aquamarine hyprgraphics hyprcursor
+        hyprlang hyprland-protocols hyprutils hyprwayland-scanner
+    )
+    for pkg in "${cmake_pkgs[@]}"; do
+        if [ -f "$_BUILD_DIR/$pkg/build/install_manifest.txt" ]; then
+            sudo xargs -r rm -f < "$_BUILD_DIR/$pkg/build/install_manifest.txt"
+        fi
+    done
+
+    for meson_pkg in wayland-protocols wayland; do
+        if [ -d "$_BUILD_DIR/$meson_pkg/build" ]; then
+            sudo ninja -C "$_BUILD_DIR/$meson_pkg/build" uninstall || true
+        fi
+    done
+
+    rm -rf "$_BUILD_DIR"
+}
+
+check() {
+    command -v Hyprland >/dev/null 2>&1
+}

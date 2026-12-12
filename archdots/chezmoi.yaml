@@ -1,34 +1,33 @@
 chezmoi:
-  - ~/.urserver/remotes/MPV/
-  - ~/.config/thefuck
-  - ~/.config/nemo
-  - ~/.config/autostart
-  - ~/.scripts
-  - ~/.config/jgmenu
-  - ~/.config/gtk-3.0
-  - ~/.config/sxhkd
-  - ~/.config/pacdef
-  - ~/.config/niri
   - ~/.bashrc
-  - ~/.config/evremap
   - ~/.config/waybar
+  - ~/.scripts
   - ~/.Xresources
   - ~/.local/share/applications
-  - ~/.config/direnv
-  - ~/.config/evrouter
-  - ~/.config/btop
   - ~/.zshrc
-  - ~/.config/hypr
-  - ~/.config/feh
+  - ~/.config/niri
+  - ~/.config/environment.d
+  - ~/.config/autostart
+  - ~/.config/nemo
+  - ~/.config/direnv
+  - ~/.config/gtk-3.0
   - ~/.config/yay
-  - ~/.config/bspwm
-  - ~/.config/eww
-  - ~/.config/gtk-2.0
-  - ~/.config/picom
-  - ~/.config/sioyek
+  - ~/.config/feh
+  - ~/.config/jgmenu
+  - ~/.config/evrouter
   - ~/.config/dunst
   - ~/.env.sh
-  - ~/.config/environment.d
+  - ~/.config/sioyek
+  - ~/.config/evremap
   - ~/.config/kitty
-  - ~/.config/polybar
+  - ~/.urserver/remotes/MPV/
+  - ~/.config/thefuck
+  - ~/.config/bspwm
+  - ~/.config/pacdef
+  - ~/.config/btop
+  - ~/.config/sxhkd
+  - ~/.config/gtk-2.0
   - ~/.config/rofi
+  - ~/.config/picom
+  - ~/.config/hypr
+  - ~/.config/eww

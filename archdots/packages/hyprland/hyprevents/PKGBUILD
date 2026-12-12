@@ -1,6 +1,9 @@
 description='Invoke shell functions in response to Hyprland socket2 events'
 url='https://github.com/vilari-mickopf/hyprevents.git'
-depends=('apt:socat')
+depends=()
+archlinux_depends=('pacman:socat')
+ubuntu_depends=('apt:socat')
+debian_depends=('apt:socat')
 source=('https://github.com/vilari-mickopf/hyprevents.git')
 # source_on_check=false
 # asks user for elevated privileges

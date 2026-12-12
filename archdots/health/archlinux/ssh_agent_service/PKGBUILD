@@ -26,14 +26,14 @@ install() {
 
 # This function is used to unconfigure the health script
 uninstall() {
-  exit 0
+  systemctl --user disable --now ssh-agent || true
+  rm -f "$HOME/.config/systemd/user/ssh-agent.service"
+  rm -f "$HOME/.config/environment.d/ssh_auth_socket.conf"
 }
 
 # This function should end with exit code 0 when the health script is configured
 # and end with exit code 1 when it is unconfigured
 check() {
-  if [[ ! -f "$HOME/.config/systemd/user/ssh-agent.service" ]]; then
-    echo 1
-  fi
+  test -f "$HOME/.config/systemd/user/ssh-agent.service"
 }
 

@@ -6,7 +6,3 @@
     type = "git-repo"
     url = "git@github.com:AlanJs26/nvim_config.git"
     refreshPeriod = "168h"
-[".config/quickshell"]
-    type = "git-repo"
-    url = "git@github.com:AlanJs26/quickshell-bar.git"
-    refreshPeriod = "168h"

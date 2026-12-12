@@ -30,8 +30,8 @@ install() {
   tar -xvf "Antigravity.tar.gz"
 
   pkgname="antigravity"
-  desktop_file="${sourced[1]}"
-  png_file="${sourced[2]}"
+  desktop_file="${sourced[0]}"
+  png_file="${sourced[1]}"
 
   if [ -d /opt/Antigravity ]; then
     rm -r /opt/Antigravity
@@ -40,7 +40,7 @@ install() {
   install -d "/opt"
   cp -a Antigravity-*/ "/opt/Antigravity"
 
-  cd "${sourced[0]}"
+  cd "Antigravity-x64"
 
   if [ -f "/usr/bin/$pkgname" ]; then
     rm "/usr/bin/$pkgname"
@@ -53,8 +53,10 @@ install() {
   ln -s /opt/Antigravity/LICENSE.electron.txt -t "/usr/share/licenses/$pkgname"
   ln -s /opt/Antigravity/LICENSES.chromium.html -t "/usr/share/licenses/$pkgname"
 
-  install -Dm644 "$desktop_file" -t "/usr/share/applications/antigravity.desktop"
-  install -Dm644 "$png_file" -t "/usr/share/pixmaps/antigravity.png"
+  mv "$desktop_file" "$pkgname.desktop"
+  mv "$png_file" "$pkgname.png"
+  install -Dm644 "$pkgname.desktop" -t "/usr/share/applications"
+  install -Dm644 "$pkgname.png" -t "/usr/share/pixmaps"
 
   chown root:root /opt/Antigravity/chrome-sandbox
   chmod 4755 /opt/Antigravity/chrome-sandbox

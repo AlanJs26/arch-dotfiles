@@ -1,6 +1,9 @@
 description='like xprop but for hyprland'
 url='https://github.com/vilari-mickopf/hyprprop.git'
-depends=('custom:hyprevents' 'apt:slurp')
+depends=('custom:hyprevents')
+archlinux_depends=('pacman:slurp')
+ubuntu_depends=('apt:slurp')
+debian_depends=('apt:slurp')
 source=('https://github.com/vilari-mickopf/hyprprop.git')
 # source_on_check=false
 # asks user for elevated privileges

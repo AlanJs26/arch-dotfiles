@@ -1,6 +1,9 @@
 description='setup all cron entries for scheduled actions'
 url=''
-depends=('pacman:cronie' 'pacman:rclone' 'pacman:ripgrep' 'apt:cron' 'apt:rclone' 'apt:ripgrep')
+depends=()
+archlinux_depends=('pacman:cronie' 'pacman:rclone' 'pacman:ripgrep')
+ubuntu_depends=('apt:cron' 'apt:rclone' 'apt:ripgrep')
+debian_depends=('apt:cron' 'apt:rclone' 'apt:ripgrep')
 source=()
 # make this health script platform specific. Supported platforms: linux, windows
 platform='linux'

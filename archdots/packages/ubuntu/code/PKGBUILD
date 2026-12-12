@@ -1,0 +1,80 @@
+description='visual studio code editor'
+url='https://code.visualstudio.com'
+depends=('apt:wget' 'apt:gpg')
+source=()
+# source_on_check=false
+# asks user for elevated privileges
+# elevated=false
+# make this package platform specific. Examples: linux, windows, archlinux, ubuntu
+platform='ubuntu'
+installed_dependencies=('apt:code')
+
+# All items of source will be downloaded and extracted (when necessary)
+# all downloaded (or extracted folders) are stored inside ${sourced[@]}
+# This script runs inside a folder over ~/.cache/archdots/pkgname, where all sources are downloaded
+#
+# $PKGPATH has the path to folder containing this file
+
+# You can add the suffix "_powershell" to the functions in order to run them using powershell
+
+# This function is used to install the package on the system
+install() {
+  set -e
+  wget -qO- https://packages.microsoft.com/keys/microsoft.asc | sudo gpg --dearmor -o /usr/share/keyrings/microsoft.gpg
+  sudo mkdir -p /etc/apt/sources.list.d
+  sudo tee /etc/apt/sources.list.d/vscode.sources >/dev/null <<EOF
+Types: deb
+URIs: https://packages.microsoft.com/repos/code
+Suites: stable
+Components: main
+Architectures: amd64,arm64,armhf
+Signed-By: /usr/share/keyrings/microsoft.gpg
+EOF
+  sudo apt update
+  sudo apt install code
+}
+
+# This function is used to uninstall the package from the system
+uninstall() {
+  sudo apt remove code
+  sudo rm /etc/apt/sources.list.d/vscode.sources
+}
+
+# This function should end with exit code 0 when the package is installed on system
+# and end with exit code 1 when it is uninstalled
+check() {
+  which code &>/dev/null
+}
+
+# Optional: custom helper variables and functions must start with '_' (e.g. _version='1.0', _helper() { ... })
+# Optional: update() runs instead of install() when running install on an already-installed package
+update() {
+  sudo apt update
+  sudo apt install --only-upgrade code
+}
+
+# Optional: check_updates() should exit 0 when updates are available and 1 otherwise
+check_updates() {
+  PACOTE="code"
+
+  # Atualiza a lista de pacotes silenciosamente (opcional, requer sudo/root)
+  apt-get update -qq >/dev/null 2>&1
+
+  # Obtém as versões Instalada e Candidata via apt-cache
+  INFO=$(LC_ALL=C apt-cache policy "$PACOTE" 2>/dev/null)
+
+  INSTALADO=$(echo "$INFO" | awk '/Installed:/ {print $2}')
+  CANDIDATO=$(echo "$INFO" | awk '/Candidate:/ {print $2}')
+
+  # Verifica se o pacote existe ou está instalado
+  if [ -z "$INSTALADO" ] || [ "$INSTALADO" = "(none)" ] || [ -z "$CANDIDATO" ] || [ "$CANDIDATO" = "(none)" ]; then
+    exit 1
+  fi
+
+  # Compara se a versão candidata é estritamente maior que a instalada
+  if dpkg --compare-versions "$CANDIDATO" gt "$INSTALADO"; then
+    exit 0 # Tem atualização disponível
+  else
+    exit 1 # Não tem atualização
+  fi
+}

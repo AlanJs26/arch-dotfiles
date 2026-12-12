@@ -2,7 +2,12 @@ ignored_pkgs:
   apt:
     - carapace-bin
     - dgop
+    - dms
+    - dms-greeter
+    - dux-gop
+    - dux-search
     - efibootmgr
+    - gnome-user-docs-pt
     - grub-efi-amd64
     - grub-efi-amd64-signed
     - hostname
@@ -10,6 +15,7 @@ ignored_pkgs:
     - ibus-table-cangjie3
     - ibus-table-cangjie5
     - init
+    - language-pack-gnome-pt
     - libatk-adaptor
     - libchewing3
     - libchewing3-data
@@ -29,9 +35,13 @@ ignored_pkgs:
     - libpinyin15
     - libzip-dev
     - linux-generic-hwe-24.04
+    - linux-headers-liquorix-amd64
+    - linux-image-liquorix-amd64
     - m17n-db
+    - quickshell
     - shim-signed
     - snapd
+    - tailscale-archive-keyring
     - ubuntu-desktop-minimal
     - ubuntu-insights
     - ubuntu-minimal
@@ -42,6 +52,7 @@ ignored_pkgs:
     - ubuntu-wallpapers
     - update-manager
     - wbritish
+    - webos-dev-manager
     - whoopsie
     - wpasupplicant
     - xserver-xorg
@@ -81,13 +92,9 @@ pkgs:
     - dash
     - diffutils
     - direnv
-    - dms
-    - dms-greeter
     - docker-buildx
     - docker-compose-v2
     - docker.io
-    - dux-gop
-    - dux-search
     - fcitx5
     - fcitx5-config-qt
     - fcitx5-frontend-all
@@ -125,9 +132,6 @@ pkgs:
     - gufw
     - gzip
     - httpie
-    - hyprland
-    - hyprland-guiutils
-    - hyprland-plugin-deps
     - ibus
     - ibus-gtk
     - ibus-gtk3
@@ -152,8 +156,6 @@ pkgs:
     - libssl-dev
     - libxml2-dev
     - linux-headers-generic
-    - linux-headers-liquorix-amd64
-    - linux-image-liquorix-amd64
     - man-db
     - manpages
     - matugen
@@ -200,13 +202,11 @@ pkgs:
     - qalc
     - qalculate-gtk
     - qbittorrent
-    - quickshell
     - rfkill
     - ripgrep
     - rofi
     - rsync
     - ruby-full
-    - rustup
     - seahorse
     - sioyek
     - slurp
@@ -214,7 +214,6 @@ pkgs:
     - software-properties-common
     - ssh
     - system-config-printer
-    - tailscale-archive-keyring
     - texlive-latex-base
     - texlive-latex-extra
     - texlive-latex-recommended
@@ -225,17 +224,14 @@ pkgs:
     - util-linux-extra
     - uwsm
     - vim
-    - vivaldi-stable
     - vlc
     - vlc-plugin-notify
     - vlc-plugin-skins2
-    - webos-dev-manager
     - wf-recorder
     - wget
     - wireplumber
     - wl-clipboard
     - xcursor-themes
-    - xdg-desktop-portal-hyprland
     - xserver-xorg-video-amdgpu
     - yaru-theme-gtk
     - yaru-theme-icon
@@ -262,19 +258,28 @@ pkgs:
     - dev-manager-desktop
     - bun
     - tailscale
-    - canon-pixma-g6000
     - antigravity-cli
     - obsidian
     - pup
     - bw
     - rofi-file-browser-extended
+    - liquorix
+    - matugen
+    - hyprland
+    - code
+    - rustup
   uv:
     - rerun-sdk@3.11.15
     - thefuck@3.11
     - yazi-bin@3.11.15
   npm: []
   deb:
+    - vivaldi-stable@https://vivaldi.com/download/vivaldi-stable_amd64.deb
     - vesktop@https://vencord.dev/download/vesktop/amd64/deb
     - vivid@https://github.com/sharkdp/vivid/releases/download/v0.10.1/vivid_0.10.1_amd64.deb
     - wayscriber@https://github.com/devmobasa/wayscriber/releases/latest/download/wayscriber-amd64.deb
     - f2@https://github.com/ayoisaiah/f2/releases/download/v2.2.2/f2_2.2.2_linux_amd64.deb
+health:
+  - xdg_english_folders
+  - docker_group
+  - fix_suspend_wakeup

@@ -47,7 +47,7 @@ which starship > /dev/null && eval "$(starship init bash)"
 if [ -d "$HOME/.atuin/bin" ]; then
     [[ -f ~/.bash-preexec.sh ]] && source ~/.bash-preexec.sh
     . "$HOME/.atuin/bin/env"
-    eval "$(atuin init bash --disable-up-arrow)"
+    eval "$(atuin init bash)"
 fi
 
 

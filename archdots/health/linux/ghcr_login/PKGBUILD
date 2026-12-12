@@ -1,6 +1,9 @@
 description='logins to ghcr.io with personal token'
 url=''
-depends=('custom:bws' 'apt:jq')
+depends=('custom:bws')
+archlinux_depends=('pacman:jq')
+ubuntu_depends=('apt:jq')
+debian_depends=('apt:jq')
 source=()
 # source_on_check=false
 # asks user for elevated privileges
@@ -28,7 +31,9 @@ install() {
 
 # This function is used to unconfigure the health script
 uninstall() {
-  jq 'del(.auths."ghcr.io")' ~/.docker/config.json >~/.docker/config.json
+  local tmp
+  tmp=$(mktemp)
+  jq 'del(.auths."ghcr.io")' ~/.docker/config.json > "$tmp" && mv "$tmp" ~/.docker/config.json
 }
 
 # This function should end with exit code 0 when the health script is configured

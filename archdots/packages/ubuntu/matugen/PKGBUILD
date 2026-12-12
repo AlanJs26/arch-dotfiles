@@ -1,33 +1,34 @@
-description='typst!!!'
-url='https://typst.app/'
-depends=('apt:rustup')
+description='theming engine'
+url='https://www.google.com/url?sa=t&source=web&rct=j&opi=89978449&url=CAESWwHEIkXXCzi1YD1ccHMA1cNOPl_o_k-c3g0HgT6Qm7ZdbP4zUBh-dfJKypH7ZUlBXgHi7WoZiD7XmdSsJjC1l3JX6Inni_pApYC0UaOnuNc7WZ30bvBYSbCsc_U&ved=2ahUKEwjywYW0pMWYAxWiLLkGHYMzHjwQFnoECCMQAQ&uoh=2&usg=AOvVaw3rprgj7Sb-KMXsCiZEA20h'
+depends=('apt:curl')
 source=()
 # source_on_check=false
 # asks user for elevated privileges
 # elevated=false
 # make this package platform specific. Examples: linux, windows, archlinux, ubuntu
-platform='linux'
+platform='ubuntu'
 
 # All items of source will be downloaded and extracted (when necessary)
 # all downloaded (or extracted folders) are stored inside ${sourced[@]}
 # This script runs inside a folder over ~/.cache/archdots/pkgname, where all sources are downloaded
 #
-# $PKGPATH has the path to folder containing this file
+# $PKGPATH has the path to folder containing this file 
 
 # You can add the suffix "_powershell" to the functions in order to run them using powershell
 
 # This function is used to install the package on the system
 install() {
-  cargo install --locked typst-cli
+    MATUGEN_VERSION=$(curl -s "https://api.github.com/repos/InioX/matugen/releases/latest" | grep -Po '"tag_name": "v\K[0-9.]+')
+    curl -sSL "https://github.com/InioX/matugen/releases/latest/download/matugen-${MATUGEN_VERSION}-x86_64.tar.gz" | sudo tar xz -C /usr/local/bin matugen
 }
 
 # This function is used to uninstall the package from the system
 uninstall() {
-  cargo uninstall typst-cli
+    sudo rm /usr/local/bin/matugen
 }
 
 # This function should end with exit code 0 when the package is installed on system
 # and end with exit code 1 when it is uninstalled
 check() {
-  which typst
+    which matugen &> /dev/null
 }

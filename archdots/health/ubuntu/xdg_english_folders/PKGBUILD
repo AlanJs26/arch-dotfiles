@@ -1,0 +1,119 @@
+description='muda o nome das pastas padrao para ingles'
+url=''
+depends=()
+source=()
+# source_on_check=false
+# asks user for elevated privileges
+# elevated=false
+# make this health script platform specific. Examples: linux, windows, archlinux, ubuntu
+platform='ubuntu'
+
+# All items of source will be downloaded and extracted (when necessary)
+# all downloaded (or extracted folders) are stored inside ${sourced[@]}
+# This script runs inside a folder over ~/.cache/archdots/pkgname, where all sources are downloaded
+#
+# $PKGPATH has the path to folder containing this file
+
+# You can add the suffix "_powershell" to the functions in order to run them using powershell
+
+# This function is used to configure the health script
+install() {
+  set -e
+
+  if [[ "$LANG" == "C"* || "$LANG" == "POSIX" ]]; then
+    echo "O sistema já está configurado com LANG=$LANG."
+    exit 0
+  fi
+
+  CHAVES=("DESKTOP" "DOWNLOAD" "TEMPLATES" "PUBLICSHARE" "DOCUMENTS" "MUSIC" "PICTURES" "VIDEOS")
+  declare -A ORIGENS
+
+  # 1. Salva os caminhos atuais
+  for chave in "${CHAVES[@]}"; do
+    ORIGENS[$chave]=$(xdg-user-dir "$chave")
+  done
+
+  # 2. Atualiza a configuração para inglês (cria pastas vazias no destino)
+  LANG=C xdg-user-dirs-update --force
+
+  # 3. Remove as pastas vazias recém-criadas e renomeia as antigas
+  for chave in "${CHAVES[@]}"; do
+    origem="${ORIGENS[$chave]}"
+    destino=$(xdg-user-dir "$chave")
+
+    if [ "$origem" != "$destino" ] && [ "$origem" != "$HOME" ] && [ -d "$origem" ]; then
+      rmdir "$destino" 2>/dev/null || true
+
+      if [ ! -e "$destino" ]; then
+        mv "$origem" "$destino"
+        echo "[OK] '$origem' -> '$destino'"
+      else
+        echo "[AVISO] '$destino' já existia com arquivos, pulando '$origem'."
+      fi
+    fi
+  done
+
+  echo "Concluído! Faça logout e login para atualizar a interface."
+}
+
+# This function is used to unconfigure the health script
+uninstall() {
+  set -e
+
+  CHAVES=("DESKTOP" "DOWNLOAD" "TEMPLATES" "PUBLICSHARE" "DOCUMENTS" "MUSIC" "PICTURES" "VIDEOS")
+  declare -A ORIGENS
+
+  # 1. Salva os caminhos atuais
+  for chave in "${CHAVES[@]}"; do
+    ORIGENS[$chave]=$(xdg-user-dir "$chave")
+  done
+
+  # 2. Atualiza a configuração para o idioma padrão do sistema (cria pastas vazias no destino)
+  xdg-user-dirs-update --force
+
+  # 3. Remove as pastas vazias recém-criadas e renomeia as antigas
+  for chave in "${CHAVES[@]}"; do
+    origem="${ORIGENS[$chave]}"
+    destino=$(xdg-user-dir "$chave")
+
+    if [ "$origem" != "$destino" ] && [ "$origem" != "$HOME" ] && [ -d "$origem" ]; then
+      rmdir "$destino" 2>/dev/null || true
+
+      if [ ! -e "$destino" ]; then
+        mv "$origem" "$destino"
+        echo "[OK] '$origem' -> '$destino'"
+      else
+        echo "[AVISO] '$destino' já existia com arquivos, pulando '$origem'."
+      fi
+    fi
+  done
+
+  echo "Concluído! Pastas restauradas para o idioma padrão ($LANG). Faça logout e login para atualizar a interface."
+}
+
+# This function should end with exit code 0 when the health script is configured
+# and end with exit code 1 when it is unconfigured
+check() {
+  set -e
+
+  DEFAULTS="/etc/xdg/user-dirs.defaults"
+
+  if [ ! -f "$DEFAULTS" ]; then
+    exit 1
+  fi
+
+  # Lê cada linha CHAVE=PastaPadrao do arquivo oficial de padrões em inglês (LANG=C)
+  while IFS='=' read -r chave padrao; do
+    # Ignora comentários e linhas vazias
+    [[ -z "$chave" || "$chave" == \#* ]] && continue
+
+    atual=$(xdg-user-dir "$chave")
+    esperado="$HOME/$padrao"
+
+    if [ "$atual" != "$esperado" ]; then
+      exit 1
+    fi
+  done <"$DEFAULTS"
+
+  exit 0
+}

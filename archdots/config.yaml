@@ -6,8 +6,8 @@ apps:
   sound_manager: pavucontrol
   terminal: kitty
 backup:
-  - action: copy
-    source: /home/alan/Documents/ObsidianVaults/USP
+  - source: /home/alan/Documents/ObsidianVaults/USP
+    action: copy
     destination: drive-usp:Obsidian/USP
 import:
   - ./chezmoi.yaml
@@ -15,3 +15,5 @@ import:
   - ./bspwm.yaml: bspwm
   - ./ubuntu_pkgs.yaml: ubuntu
   - ./archlinux_pkgs.yaml: archlinux
+external:
+  - AlanJs26/dots_packages

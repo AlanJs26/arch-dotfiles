@@ -1,0 +1,7 @@
+repositories:
+  alan_dots_repo:
+    source: AlanJs26/dots_packages
+    normalized_source: github.com/alanjs26/dots_packages
+    folder: alan_dots_repo
+    commit: 38e13b422ebe1c5ca894beea78169d9134958802
+    configured_revision: null
