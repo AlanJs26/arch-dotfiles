@@ -1,0 +1,49 @@
+description='An Open source cross-platform alternative to AirDrop'
+url='https://localsend.org'
+depends=()
+# Packages that trigger this package when installed/managed (e.g. ('apt:curl' 'custom:foo'))
+# inverse_depends=()
+# Packages installed as side effects inside install() (counted as dependencies)
+side_effect_packages=('apt:localsend')
+source=('aur://localsend-bin/.+x86-64\.deb$')
+# source_on_check=false
+# asks user for elevated privileges
+# elevated=false
+# make this package platform specific. Examples: linux, windows, archlinux, ubuntu
+platform='linux'
+
+# All items of source will be downloaded and extracted (when necessary)
+# all downloaded (or extracted folders) are stored inside ${sourced[@]}
+# This script runs inside a folder over ~/.cache/archdots/pkgname, where all sources are downloaded
+#
+# $PKGPATH has the path to folder containing this file
+
+# You can add the suffix "_powershell" to the functions in order to run them using powershell
+# Custom helper variables and functions must start with '_' (e.g. _version='1.0', _helper() { ... })
+# to avoid warnings about unknown PKGBUILD symbols.
+
+# This function is used to install the package on the system
+install() {
+  sudo dpkg -i "${sourced[0]}"
+}
+
+# This function is used to uninstall the package from the system
+uninstall() {
+  sudo apt remove localsend
+}
+
+# This function should end with exit code 0 when the package is installed on system
+# and end with exit code 1 when it is uninstalled
+check() {
+  which localsend_app &>/dev/null
+}
+
+# Optional: update() runs instead of install() when running install on an already-installed package
+update() {
+  sudo apt install --only-upgrade localsend
+}
+
+# Optional: check_updates() should exit 0 when updates are available and 1 otherwise
+check_updates() {
+  has_apt_updates "localsend"
+}

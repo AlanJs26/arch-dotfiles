@@ -5,7 +5,7 @@ ubuntu_depends=('apt:rustup')
 # Packages that trigger this package when installed/managed (e.g. ('apt:curl' 'custom:foo'))
 # inverse_depends=()
 # Dependencies that must already be installed before this package can be installed
-# installed_dependencies=()
+# side_effect_packages=()
 source=()
 # source_on_check=false
 # asks user for elevated privileges

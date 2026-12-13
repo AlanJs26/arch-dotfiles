@@ -1,33 +1,33 @@
 chezmoi:
-  - ~/.bashrc
   - ~/.config/waybar
-  - ~/.scripts
-  - ~/.Xresources
-  - ~/.local/share/applications
+  - ~/.config/direnv
+  - ~/.config/sxhkd
   - ~/.zshrc
   - ~/.config/niri
-  - ~/.config/environment.d
-  - ~/.config/autostart
-  - ~/.config/nemo
-  - ~/.config/direnv
-  - ~/.config/gtk-3.0
-  - ~/.config/yay
   - ~/.config/feh
-  - ~/.config/jgmenu
-  - ~/.config/evrouter
-  - ~/.config/dunst
-  - ~/.env.sh
-  - ~/.config/sioyek
-  - ~/.config/evremap
-  - ~/.config/kitty
-  - ~/.urserver/remotes/MPV/
-  - ~/.config/thefuck
-  - ~/.config/bspwm
-  - ~/.config/pacdef
   - ~/.config/btop
-  - ~/.config/sxhkd
-  - ~/.config/gtk-2.0
-  - ~/.config/rofi
-  - ~/.config/picom
-  - ~/.config/hypr
+  - ~/.config/nemo
+  - ~/.config/thefuck
+  - ~/.config/evremap
   - ~/.config/eww
+  - ~/.config/jgmenu
+  - ~/.local/share/applications
+  - ~/.config/autostart
+  - ~/.config/picom
+  - ~/.config/yay
+  - ~/.env.sh
+  - ~/.config/pacdef
+  - ~/.config/dunst
+  - ~/.Xresources
+  - ~/.urserver/remotes/MPV/
+  - ~/.scripts
+  - ~/.config/gtk-2.0
+  - ~/.config/evrouter
+  - ~/.config/hypr
+  - ~/.config/sioyek
+  - ~/.config/environment.d
+  - ~/.config/kitty
+  - ~/.config/gtk-3.0
+  - ~/.config/bspwm
+  - ~/.config/rofi
+  - ~/.bashrc

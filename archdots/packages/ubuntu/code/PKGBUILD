@@ -7,7 +7,7 @@ source=()
 # elevated=false
 # make this package platform specific. Examples: linux, windows, archlinux, ubuntu
 platform='ubuntu'
-installed_dependencies=('apt:code')
+side_effect_packages=('apt:code')
 
 # All items of source will be downloaded and extracted (when necessary)
 # all downloaded (or extracted folders) are stored inside ${sourced[@]}
@@ -55,26 +55,5 @@ update() {
 
 # Optional: check_updates() should exit 0 when updates are available and 1 otherwise
 check_updates() {
-  PACOTE="code"
-
-  # Atualiza a lista de pacotes silenciosamente (opcional, requer sudo/root)
-  apt-get update -qq >/dev/null 2>&1
-
-  # Obtém as versões Instalada e Candidata via apt-cache
-  INFO=$(LC_ALL=C apt-cache policy "$PACOTE" 2>/dev/null)
-
-  INSTALADO=$(echo "$INFO" | awk '/Installed:/ {print $2}')
-  CANDIDATO=$(echo "$INFO" | awk '/Candidate:/ {print $2}')
-
-  # Verifica se o pacote existe ou está instalado
-  if [ -z "$INSTALADO" ] || [ "$INSTALADO" = "(none)" ] || [ -z "$CANDIDATO" ] || [ "$CANDIDATO" = "(none)" ]; then
-    exit 1
-  fi
-
-  # Compara se a versão candidata é estritamente maior que a instalada
-  if dpkg --compare-versions "$CANDIDATO" gt "$INSTALADO"; then
-    exit 0 # Tem atualização disponível
-  else
-    exit 1 # Não tem atualização
-  fi
+  has_apt_updates "code"
 }

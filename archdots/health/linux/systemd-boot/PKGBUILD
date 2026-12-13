@@ -4,7 +4,7 @@ depends=('apt:systemd-boot' 'apt:systemd-boot-efi' 'apt:systemd-boot-tools')
 # Packages that trigger this health script when installed/managed (e.g. ('apt:curl' 'custom:foo'))
 # inverse_depends=()
 # Dependencies that must already be installed before this health script can be installed
-installed_dependencies=('apt:grub-efi-amd64' 'apt:grub-efi-amd64-signed' 'apt:grub-common' 'apt:shim-signed')
+side_effect_packages=('apt:grub-efi-amd64' 'apt:grub-efi-amd64-signed' 'apt:grub-common' 'apt:shim-signed')
 source=()
 # source_on_check=false
 # asks user for elevated privileges
